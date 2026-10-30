@@ -1,0 +1,81 @@
+[1mdiff --git a/tracker.py b/tracker.py[m
+[1mindex daeebd0..f476c41 100644[m
+[1m--- a/tracker.py[m
+[1m+++ b/tracker.py[m
+[36m@@ -1,4 +1,4 @@[m
+[31m-# Expense Tracker - Installment 3: The Tracker Does Math[m
+[32m+[m[32m# Expense Tracker - Installment 4[m
+ # Author: Aliejer C. Tortillas[m
+ # Description: Console-based expense tracker with tax and budget.[m
+ [m
+[36m@@ -21,9 +21,30 @@[m [mprint(f"Welcome, {name}! Let's log two expenses.\n")[m
+ item1 = input("First expense? ")[m
+ amount1 = float(input("Amount? $"))[m
+ [m
+[32m+[m[32mif amount1 > 200:[m
+[32m+[m[32m    print("  Huge expense - are you sure?")[m
+[32m+[m[32melif amount1 > 100:[m
+[32m+[m[32m    print("  Big expense.")[m
+[32m+[m[32melif amount1 > 50:[m
+[32m+[m[32m    print("  Moderate expense.")[m
+[32m+[m[32melse:[m
+[32m+[m[32m    print("  Small expense.")[m
+[32m+[m
+ item2 = input("\nSecond expense? ")[m
+ amount2 = float(input("Amount? $"))[m
+ [m
+[32m+[m[32mif amount2 > 200:[m
+[32m+[m[32m    print("  Huge expense - are you sure?")[m
+[32m+[m[32melif amount2 > 100:[m
+[32m+[m[32m    print("  Big expense.")[m
+[32m+[m[32melif amount2 > 50:[m
+[32m+[m[32m    print("  Moderate expense.")[m
+[32m+[m[32melse:[m
+[32m+[m[32m    print("  Small expense.")[m
+[32m+[m
+[32m+[m[32mif amount1 > 100 and amount2 > 100:[m
+[32m+[m[32m    print("  Two big expenses in a row - slow down!")[m
+[32m+[m
+ subtotal = 0[m
+ subtotal += amount1[m
+ subtotal += amount2[m
+[36m@@ -42,28 +63,19 @@[m [mleft = budget - total[m
+ print("\n")[m
+ print("-" * 40)[m
+ print("SUMMARY")[m
+[31m-<<<<<<< HEAD[m
+[31m-print(f"\t- {item1}:\t{amount1}")[m
+[31m-print(f"\t- {item2}:\t{amount2}")[m
+[31m-[m
+[31m-print(f"{'Total Spent'}:\t\t{total}")[m
+[31m-print(f"{'Average'}:\t\t{average}")[m
+[31m-[m
+[31m-<<<<<<< HEAD[m
+[31m-[m
+[31m-=======[m
+[31m-print("-" * 40)[m
+[31m-print("Made by: Aliejer C. Tortillas | Installment 2")[m
+[31m->>>>>>> 1407969 (Installment 2: tracker takes input)[m
+[31m-=======[m
+[31m-print(f"\t- {item1}\t${amount1}")[m
+[32m+[m[32mprint(f"\t- {item1}\t\t${amount1}")[m
+ print(f"\t- {item2}\t\t${amount2}")[m
+ print(f"Subtotal:\t\t${subtotal}")[m
+ print(f"Average:\t\t${average}")[m
+ print(f"Tax ({tax_percent}%):\t\t${tax}")[m
+ print(f"Grand Total:\t\t${total}")[m
+[31m-print(f"Over Budget?:\t\t{over_budget}")[m
+[31m-print(f"Left in Budget:\t\t${left}")[m
+[32m+[m
+[32m+[m[32mif over_budget:[m
+[32m+[m[32m    print(f"Over budget by ${total - budget}!")[m
+[32m+[m[32melif total > (budget * 0.90):[m
+[32m+[m[32m    print(f"Careful: only ${budget - total} left.")[m
+[32m+[m[32melse:[m
+[32m+[m[32m    print(f"Within budget. ${budget - total} left.")[m
+[32m+[m
+ print("-" * 40)[m
+[31m-print(f"Made by: Aliejer C. Tortillas | Installment 3")[m
+[31m->>>>>>> 02cb44f (Installment 3: tracker does math)[m
+[32m+[m[32mprint("Made by: Aliejer C. Tortillas | Installment 4")[m
+\ No newline at end of file[m

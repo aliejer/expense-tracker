@@ -1,4 +1,4 @@
-# Expense Tracker - Installment 3: The Tracker Does Math
+# Expense Tracker - Installment 4: The Tracker Makes Decisions
 # Author: Aliejer C. Tortillas
 # Description: Console-based expense tracker with tax and budget.
 
@@ -21,8 +21,29 @@ print(f"Welcome, {name}! Let's log two expenses.\n")
 item1 = input("First expense? ")
 amount1 = float(input("Amount? $"))
 
+if amount1 > 200:
+    print("  Huge expense - are you sure?")
+elif amount1 > 100:
+    print("  Big expense.")
+elif amount1 > 50:
+    print("  Moderate expense.")
+else:
+    print("  Small expense.")
+
 item2 = input("\nSecond expense? ")
 amount2 = float(input("Amount? $"))
+
+if amount2 > 200:
+    print("  Huge expense - are you sure?")
+elif amount2 > 100:
+    print("  Big expense.")
+elif amount2 > 50:
+    print("  Moderate expense.")
+else:
+    print("  Small expense.")
+
+if amount1 > 100 and amount2 > 100:
+    print("  Two big expenses in a row - slow down!")
 
 subtotal = 0
 subtotal += amount1
@@ -42,28 +63,19 @@ left = budget - total
 print("\n")
 print("-" * 40)
 print("SUMMARY")
-<<<<<<< HEAD
-print(f"\t- {item1}:\t{amount1}")
-print(f"\t- {item2}:\t{amount2}")
-
-print(f"{'Total Spent'}:\t\t{total}")
-print(f"{'Average'}:\t\t{average}")
-
-<<<<<<< HEAD
-
-=======
-print("-" * 40)
-print("Made by: Aliejer C. Tortillas | Installment 2")
->>>>>>> 1407969 (Installment 2: tracker takes input)
-=======
-print(f"\t- {item1}\t${amount1}")
+print(f"\t- {item1}\t\t${amount1}")
 print(f"\t- {item2}\t\t${amount2}")
 print(f"Subtotal:\t\t${subtotal}")
 print(f"Average:\t\t${average}")
 print(f"Tax ({tax_percent}%):\t\t${tax}")
 print(f"Grand Total:\t\t${total}")
-print(f"Over Budget?:\t\t{over_budget}")
-print(f"Left in Budget:\t\t${left}")
+
+if over_budget:
+    print(f"Over budget by ${total - budget}!")
+elif total > (budget * 0.90):
+    print(f"Careful: only ${budget - total} left.")
+else:
+    print(f"Within budget. ${budget - total} left.")
+
 print("-" * 40)
-print(f"Made by: Aliejer C. Tortillas | Installment 3")
->>>>>>> 02cb44f (Installment 3: tracker does math)
+print("Made by: Aliejer C. Tortillas | Installment 4")
